@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WebAR: Pan, Rotate, and Scale (Mobile Only)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- A-Frame and AR.js -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.2/aframe/build/aframe-ar-nft.min.js"></script>
+
+    <!-- Gesture handler -->
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-touch-gesture-component@master/dist/aframe-touch-gesture-component.min.js"></script>
+
+    <style>
+      #desktop-message {
+        display: none;
+        text-align: center;
+        padding: 60px 30px;
+        font-size: 18px;
+        color: #333;
+      }
+    </style>
+
+    <script>
+      function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      }
+
+      window.onload = function () {
+        if (!isMobileDevice()) {
+          document.getElementById('desktop-message').style.display = 'block';
+          document.getElementById('ar-scene').style.display = 'none';
+        }
+      };
+    </script>
+  </head>
+
+  <body style="margin: 0; overflow: hidden;">
+    <!-- Desktop Blocker -->
+    <div id="desktop-message">
+      <h2>This AR experience works only on mobile or tablet devices.</h2>
+      <p>Please open this link on your phone or tablet.</p>
+    </div>
+
+    <!-- AR Scene -->
+    <a-scene
+      id="ar-scene"
+      embedded
+      vr-mode-ui="enabled: false"
+      renderer="logarithmicDepthBuffer: true;"
+      arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;"
+      device-orientation-permission-ui="enabled: true"
+    >
+      <!-- Model with full gesture support -->
+      <a-entity
+        id="model"
+        gltf-model="model.glb"
+        position="0 0 -2"
+        scale="0.5 0.5 0.5"
+        rotation="0 180 0"
+        gesture-handler
+      ></a-entity>
+
+      <a-camera></a-camera>
+    </a-scene>
+  </body>
+</html>
